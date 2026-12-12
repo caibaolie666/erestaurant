@@ -1,10 +1,19 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import styles from './ReservationForm.module.css';
 
 export default function ReservationForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [arrivalTime, setArrivalTime] = useState('');
+
+  useEffect(() => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const day = String(tomorrow.getDate()).padStart(2, '0');
+    setArrivalTime(`${tomorrow.getFullYear()}-${month}-${day}T09:30`);
+  }, []);
 
   function submitReservation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,7 +36,7 @@ export default function ReservationForm() {
           <span className={styles.calendar} aria-hidden="true">◫</span>
         </div>
         <div className={styles.fields}>
-          <label className={styles.full}>到店时间<input name="time" type="datetime-local" required /></label>
+          <label className={styles.full}>到店时间<input name="time" type="datetime-local" value={arrivalTime} onChange={event => setArrivalTime(event.target.value)} required /></label>
           <label>联系人<input name="name" placeholder="您的称呼" required /></label>
           <label>手机号<input name="phone" type="tel" inputMode="tel" placeholder="138 0000 0000" required /></label>
           <label>到店人数<select name="guests" defaultValue="2"><option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位</option><option value="4">4 位</option><option value="5+">5 位及以上</option></select></label>
